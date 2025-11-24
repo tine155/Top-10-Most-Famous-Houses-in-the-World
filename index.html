@@ -1,0 +1,439 @@
+<html>
+<head>
+<title>The Top 10 Famous Houses</title>
+<style>
+       
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
+
+        /* --- PALETTE --- */
+        :root {
+            --bg-main: #F2EBE3;
+            --bg-gradient: linear-gradient(to bottom, #F2EBE3, #E6DCCA);
+            --card-bg: #FFFDF9;
+            --text-dark: #3E2723;
+            --text-light: #6D4C41;
+            --accent: #8D6E63;
+            --border-color: #D7CCC8;
+            --gold: #A1887F;
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            font-family: 'Cormorant Garamond', serif;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-weight: 600; color: var(--text-dark); }
+
+        .aesthetic-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-top: 10px;
+            margin-bottom: 15px; /* Added space below title */
+        }
+
+        /* NEW STYLE FOR YOUR NAME */
+        .author-credit {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        /* --- GRID GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 5px 10px 20px rgba(62, 39, 35, 0.1);
+        }
+
+        .img-frame {
+            height: 180px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .number-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(255, 253, 249, 0.9);
+            color: var(--text-dark);
+            font-family: 'Cinzel', serif;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: 1px solid var(--border-color);
+            z-index: 2;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: sepia(20%);
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+            filter: sepia(0%);
+        }
+
+        .card-info h3 {
+            font-size: 1.1rem;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* --- MODAL OVERLAY (The Blurred Background) --- */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(8px); /* The blur effect */
+            background-color: rgba(62, 39, 35, 0.4);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* --- MODAL CONTENT BOX --- */
+        .modal-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            position: relative;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .modal-img-container {
+            flex: 1;
+            background: #000;
+            overflow: hidden;
+            cursor: zoom-in; /* Shows magnifying glass */
+            position: relative;
+            min-height: 300px;
+        }
+
+        .modal-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s;
+        }
+        
+        .modal-img-container:hover img {
+            opacity: 0.9;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.7rem;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 10px;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .modal-text {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            line-height: 1;
+            z-index: 10;
+        }
+        
+        .modal-close-btn:hover {
+            color: var(--accent);
+        }
+
+        /* --- FULL SCREEN IMAGE ZOOM --- */
+        #full-image-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        #full-image-view img {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .modal-content { flex-direction: column; height: auto; max-height: 85vh; }
+            .modal-img-container { height: 250px; flex: none; }
+            .modal-text { padding: 20px; }
+            .preview-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="aesthetic-font">Lifestyle Guide</div>
+        <h1>The Top 10 Famous Houses in the World</h1>
+        <!-- YOUR NAME ADDED HERE -->
+        <div class="author-credit">Prepared by: Christine Joyce S. Cerrero</div>
+    </header>
+
+    <div class="container">
+        <!-- GRID SECTION -->
+        <div class="gallery-grid" id="grid-root">
+            <!-- Javascript injects cards here -->
+        </div>
+    </div>
+
+    <!-- 1. MAIN MODAL (Popup with Text + Image + Blurred Back) -->
+    <div id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            
+            <button class="modal-close-btn" onclick="closeModalExplicit()">×</button>
+
+            <!-- Clickable Image Area -->
+            <div class="modal-img-container" onclick="openFullImage()">
+                <img id="m-img" src="" alt="House Detail">
+                <div class="click-hint">Click to Expand Image</div>
+            </div>
+
+            <div class="modal-text">
+                <span id="m-loc" class="preview-loc">Location</span>
+                <h2 id="m-title" class="preview-title">House Name</h2>
+                <p id="m-desc" class="preview-desc">Description...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. FULL SCREEN IMAGE VIEW (Zoomed In) -->
+    <div id="full-image-view" onclick="closeFullImage()">
+        <img id="full-img" src="" alt="Full View">
+    </div>
+
+    <script>
+        // DATA: Updated with Lifestyle Descriptions
+        const houseData = [
+            {
+                id: 1,
+                name: "The White House",
+                location: "Washington D.C., USA",
+                desc: "The official residence and workplace of the President of the United States. Built in 1792 and rebuilt after being burned in 1884, it symbolizes American democracy. <br><br><strong>Lifestyle:</strong> Living here means existing at the center of global power. The lifestyle is a blend of rigid public service, high-security protocols, and formal state dinners. While the First Family has private quarters, their lives are dictated by political schedules, secret service protection, and the constant gaze of the media.",
+                img: "whitehouse.jpg"
+            },
+            {
+                id: 2,
+                name: "Buckingham Palace",
+                location: "London, UK",
+                desc: "The official London residence of the UK's monarchs. With 775 rooms and the largest private garden in London, it serves as the focal point for state occasions. <br><br><strong>Lifestyle:</strong> Life within these walls is governed by strict royal protocol and centuries of tradition. The residence operates like a small city with hundreds of staff members. The lifestyle balances grand public duty—hosting foreign dignitaries and knighting ceremonies—with the highly guarded privacy of the Royal Family in their private apartments.",
+                img: "buckingham.jpg"
+            },
+            {
+                id: 3,
+                name: "Palace of Versailles",
+                location: "Versailles, France",
+                desc: "A historic monument and UNESCO World Heritage site, famous for its Hall of Mirrors and immense gardens. It was the principal royal residence of France from 1682 until the French Revolution. <br><br><strong>Lifestyle:</strong> The lifestyle here defined absolute power and excess. It was a theater of etiquette where thousands of nobles lived in cramped proximity to the King, vying for his attention. Days were filled with hunting, elaborate feasts, balls, and political intrigue, all amidst gold-leafed halls and manicured gardens.",
+                img: "versailles.jpg"
+            },
+            {
+                id: 4,
+                name: "Taj Mahal",
+                location: "Agra, India",
+                desc: "An ivory-white marble mausoleum commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favorite wife. It is one of the 7 Wonders of the World. <br><br><strong>Lifestyle:</strong> While primarily a resting place, the Taj Mahal reflects the zenith of the Mughal lifestyle—one of unparalleled luxury, artistic patronage, and spiritual depth. It represents an era where imperial wealth was dedicated to creating eternal beauty, surrounded by charbagh gardens that symbolized paradise on earth.",
+                img: "tajmahal.jpg"
+            },
+            {
+                id: 5,
+                name: "Neuschwanstein Castle",
+                location: "Bavaria, Germany",
+                desc: "A 19th-century historicist palace on a rugged hill. Commissioned by King Ludwig II as a retreat and in honor of Richard Wagner. It inspired Disney's Sleeping Beauty castle. <br><br><strong>Lifestyle:</strong> This castle reflects a lifestyle of solitary romanticism and escapism. King Ludwig II, known as the 'Swan King', built it as a private fantasy world to withdraw from public life. He lived at night and slept during the day, immersing himself in operas and medieval legends rather than politics.",
+                img: "neuscastle.jpg"
+            },
+            {
+                id: 6,
+                name: "Fallingwater",
+                location: "Pennsylvania, USA",
+                desc: "Designed by architect Frank Lloyd Wright in 1935, this house is built partly over a waterfall on Bear Run. It is a masterpiece of organic architecture. <br><br><strong>Lifestyle:</strong> The lifestyle here is one of total harmony with nature. The design forces the occupants to listen to the constant sound of the waterfall and view the forest from every angle. It promotes a contemplative, artistic way of life where the boundary between the indoors and the outdoors is completely dissolved.",
+                img: "fallingwater.jpg"
+            },
+            {
+                id: 7,
+                name: "Winchester Mystery House",
+                location: "San Jose, California",
+                desc: "A mansion once owned by Sarah Winchester. Famous for its architectural curiosities like staircases to nowhere, built to confuse the ghosts she believed haunted her. <br><br><strong>Lifestyle:</strong> A lifestyle driven by wealth, spiritualism, and paranoia. For decades, construction never stopped, continuing 24 hours a day. Sarah Winchester lived a reclusive life, holding nightly seances to receive building instructions from spirits, creating a home that was a labyrinth designed to protect her from the supernatural.",
+                img: "winchester.jpg"
+            },
+            {
+                id: 8,
+                name: "Villa Savoye",
+                location: "Poissy, France",
+                desc: "A modernist villa designed by Le Corbusier. Built using reinforced concrete, it is a distinct manifesto of the 'Five Points of a New Architecture'. <br><br><strong>Lifestyle:</strong> This home represents the 'International Style' lifestyle—functional, hygienic, and bathed in light. It was designed as a 'machine for living', encouraging a modern existence focused on health, fresh air, and efficiency. The open floor plan and roof garden replaced the dark, cluttered interiors of the Victorian era.",
+                img: "villa.jpg"
+            },
+            {
+                id: 9,
+                name: "Casa Batlló",
+                location: "Barcelona, Spain",
+                desc: "A building designed by Antoni Gaudí, known as the 'House of Bones'. Its visceral, skeletal organic quality and arched roof make it a masterpiece of Modernisme. <br><br><strong>Lifestyle:</strong> Living here is like inhabiting a living fairy tale. The lifestyle reflects the vibrant, artistic spirit of the Catalan bourgeoisie at the turn of the 20th century. Every handle, window, and wall is a piece of art, suggesting a life that values imagination, color, and nature over rigid conformity.",
+                img: "casabatllo.jpg"
+            },
+            {
+                id: 10,
+                name: "The Playboy Mansion",
+                location: "Los Angeles, California",
+                desc: "Former home of Hugh Hefner. This Gothic Tudor style mansion became famous for its lavish parties, zoo, and the famous 'Grotto'. <br><br><strong>Lifestyle:</strong> Synonymous with the ultimate hedonistic bachelor lifestyle. For decades, it was the epicenter of Hollywood nightlife, featuring pajama parties, movie screenings, and a revolving door of celebrities. It represented a fantasy world where work and play merged, and strict social rules were left at the gate.",
+                img: "playboymansion.jpg"
+            }
+        ];
+
+        const gridRoot = document.getElementById('grid-root');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const fullImageView = document.getElementById('full-image-view');
+
+        // RENDER CARDS
+        houseData.forEach(house => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => openModal(house.id);
+
+            card.innerHTML = `
+                <div class="img-frame">
+                    <span class="number-badge">#${house.id}</span>
+                    <img src="${house.img}" alt="${house.name}">
+                </div>
+                <div class="card-info">
+                    <h3>${house.name}</h3>
+                </div>
+            `;
+            gridRoot.appendChild(card);
+        });
+
+        // 1. OPEN POPUP
+        function openModal(id) {
+            const house = houseData.find(h => h.id === id);
+
+            // Populate Data (Note innerHTML used for description to allow <br> tags)
+            document.getElementById('m-img').src = house.img;
+            document.getElementById('m-title').innerText = house.name;
+            document.getElementById('m-loc').innerText = house.location;
+            document.getElementById('m-desc').innerHTML = house.desc; 
+
+            // Prepare Full Image Link
+            document.getElementById('full-img').src = house.img;
+
+            // Show Overlay
+            modalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Stop background scrolling
+        }
+
+        // 2. CLOSE POPUP
+        function closeModal(event) {
+            if (event.target === modalOverlay) {
+                modalOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        function closeModalExplicit() {
+            modalOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 3. OPEN FULL IMAGE
+        function openFullImage() {
+            fullImageView.style.display = 'flex';
+        }
+
+        // 4. CLOSE FULL IMAGE
+        function closeFullImage() {
+            fullImageView.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
